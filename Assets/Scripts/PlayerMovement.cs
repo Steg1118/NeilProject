@@ -7,15 +7,27 @@ skeleton for diagonal speed fix*/
 public class PlayerMovement : MonoBehaviour
 {
     public float speed;
+    public float sprintSpeed;
+   
+    float maxSpeed;
+    float maxStamina;
     Rigidbody2D rb;
     Animator animator;
     public Animator UIHeadshotAnim;
-    public GameObject mask;
+    public GameObject healthmask;
+    public GameObject staminamask;
+    public GameObject xpmask;
     public GameObject deathscreen;
     public GameObject canvas;
     public GameObject laugh;
     public Vector2 direction;
     public float health;
+    public float stamina;
+    public float staminaRegen;
+    public float staminaDrain;
+    public float exp;
+    public float expToNextLVL;
+    public float level;
     float Maxhealth;
 
     void Start()
@@ -25,13 +37,17 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         animator.SetBool("dance", false);
         rb.gravityScale = 0;
+        maxSpeed = speed;
+        maxStamina = stamina;
     }
     void Update()
     {
         direction = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
         animationControl();
         healthcheck();
-   
+        xpManager();
+        staminaManage();
+
         if (Input.GetKeyDown(KeyCode.F))
         {
             if (animator.GetBool("dance") == true)
@@ -50,9 +66,51 @@ public class PlayerMovement : MonoBehaviour
         
         rb.linearVelocity = direction * speed;
     }
-    void healthcheck()
+    void xpManager()
     {
-        mask.GetComponent<Image>().fillAmount = (float)((health) / Maxhealth);
+        while(exp >= expToNextLVL)
+        {
+            level++;
+            exp = exp-expToNextLVL;
+            expToNextLVL = expToNextLVL * 2;
+            
+        }
+        xpmask.GetComponent<Image>().fillAmount = (float)exp / expToNextLVL;
+    }
+    void staminaManage()
+    {
+        
+
+        staminamask.GetComponent<Image>().fillAmount = (float)((stamina) / maxStamina);
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (stamina <= 1)
+            {
+                speed = maxSpeed;
+                return;
+            }
+            else
+            {
+                speed = sprintSpeed;
+                stamina = stamina - staminaDrain;
+            }
+        }
+        else
+        {
+            if (stamina >= 50)
+            {
+                return;
+            }
+            else
+            {
+                speed = maxSpeed;
+                stamina = stamina + staminaRegen;
+            }
+        }
+    }
+        void healthcheck()
+    {
+        healthmask.GetComponent<Image>().fillAmount = (float)((health) / Maxhealth);
       
         
         if (health < (Maxhealth) / 3)
