@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8156345091506412685}
+  - component: {fileID: 7752985686590001566}
   - component: {fileID: 7873923116222146473}
   m_Layer: 0
   m_Name: laughcat
@@ -32,6 +33,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7752985686590001566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4820380573588097616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f1d8d95b3ddff40bfcbb4b9d73621f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructionTime: 2
 --- !u!82 &7873923116222146473
 AudioSource:
   m_ObjectHideFlags: 0

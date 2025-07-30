@@ -12,11 +12,13 @@ public class enemybehavior : MonoBehaviour
     public GameObject deathEffect;
     public GameObject player;
     private Rigidbody2D rb;
+    public float timeagroloops;
     Vector2 direction;
     public float enemywidth;
     public float reactionRange;
     float bleedangle = 0;
     Color temp;
+    public float expdrop;
     public bool aggressive;
     bool moving = false;
 
@@ -40,16 +42,7 @@ public class enemybehavior : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (Time.timeScale == 0f)
-            return;
-
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            player.GetComponent<PlayerMovement>().health = player.GetComponent<PlayerMovement>().health - damageOutput;
-        }
-    }
+  
     public void onHit(float damage)
     {
         health = health - damage;
@@ -61,6 +54,7 @@ public class enemybehavior : MonoBehaviour
         bleed();
        
     }
+    
     void movement()
     {
         if (moving == false)
@@ -71,16 +65,22 @@ public class enemybehavior : MonoBehaviour
     }
     IEnumerator movehelper()
     {
-        if (aggressive == false)
+        float timeElapsed = 0;
+        while(timeElapsed < timeagroloops)
         {
-            rb.linearVelocity = -direction.normalized * speed;
+            if (aggressive == false)
+            {
+                rb.linearVelocity = -direction.normalized * speed;
+            }
+            else
+            {
+                rb.linearVelocity = direction.normalized * speed;
+            }
+            direction = player.transform.position - gameObject.transform.position;
+             yield return new WaitForSeconds(.5f);
+            timeElapsed+=0.5f;
         }
-        else
-        {
-            rb.linearVelocity = direction.normalized * speed;
-        }
-        direction = player.transform.position - gameObject.transform.position;
-        yield return new WaitForSeconds(.5f);
+       
         moving = false;
     }
     void bleed()
@@ -119,7 +119,7 @@ public class enemybehavior : MonoBehaviour
     }
     void death()
     {
-        
+        player.GetComponent<PlayerMovement>().exp += expdrop;
         Instantiate(deathEffect, transform.position + new Vector3(0f,0f, -2f), Quaternion.Euler(new Vector3(0f, 180f, 0f)));
         sr.sortingOrder = 2;
         GetComponent<layerorder>().enabled = false;

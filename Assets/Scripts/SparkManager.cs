@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 public class SparkManager : MonoBehaviour
 {
+    public float destructionTime;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,7 +16,7 @@ public class SparkManager : MonoBehaviour
     }
     IEnumerator destroyParticle()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(destructionTime);
         Destroy(gameObject);
     }
 }

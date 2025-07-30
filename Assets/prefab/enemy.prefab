@@ -216,8 +216,11 @@ MonoBehaviour:
   bloodEffect: {fileID: 6534475914357986293, guid: 6e4691d432cc6f74da8191afe860115a, type: 3}
   deathEffect: {fileID: 5970030504814825703, guid: 768f5a022b842b04dbc48b4c761f873c, type: 3}
   player: {fileID: 0}
+  timeagroloops: 5
   enemywidth: 1
   reactionRange: 8
+  hurtSFX: {fileID: 1978416620655586771, guid: 60f97310df4c08841820843a41777b81, type: 3}
+  expdrop: 2
   aggressive: 1
 --- !u!61 &3219691386389220953
 BoxCollider2D:

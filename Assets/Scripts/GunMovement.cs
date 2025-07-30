@@ -23,6 +23,10 @@ public class GunMovement : MonoBehaviour
     public int ammoStored;
     public int ammoCapacity;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public void upGunCap()
+    {
+        ammoCapacity++;
+    }
     void Start()
     {
         animator = GetComponent<Animator>();

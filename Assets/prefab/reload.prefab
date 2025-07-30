@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8958353416920529710}
+  - component: {fileID: -3467618937568385901}
   - component: {fileID: 1527845701228043405}
   m_Layer: 0
   m_Name: reload
@@ -32,6 +33,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3467618937568385901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8446616772408784037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63f1d8d95b3ddff40bfcbb4b9d73621f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  destructionTime: 1
 --- !u!82 &1527845701228043405
 AudioSource:
   m_ObjectHideFlags: 0

@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
+
 /*Vector2D inputVector = #########;
 float inputMagnitude = Mathf.Min(inputVector.magnitude, 1);
 inputVector = inputVector.normalized * inputMagnitude;
@@ -13,8 +15,12 @@ public class PlayerMovement : MonoBehaviour
     float maxStamina;
     Rigidbody2D rb;
     Animator animator;
+    public GameObject hurtSFX;
+    public SpriteRenderer sr;
     public Animator UIHeadshotAnim;
+    public GameObject cam;
     public GameObject healthmask;
+    public GameObject levelUp;
     public GameObject staminamask;
     public GameObject xpmask;
     public GameObject deathscreen;
@@ -28,8 +34,29 @@ public class PlayerMovement : MonoBehaviour
     public float exp;
     public float expToNextLVL;
     public float level;
-    float Maxhealth;
+    public int droprate;
+    public float Maxhealth;
 
+    public void upSpeed()
+    {
+        speed = speed + 0.05f;
+        maxSpeed = speed;
+        sprintSpeed = sprintSpeed + 0.05f;
+    }
+    public void updrops()
+    {
+        droprate ++;
+    }
+    public void upHp()
+    {
+        Maxhealth += 5f;
+        health = Maxhealth;
+    }
+    public void upStamina()
+    {
+        maxStamina += 5f;
+        staminaRegen += 0.01f;
+    }
     void Start()
     {
         Maxhealth = health;
@@ -66,6 +93,11 @@ public class PlayerMovement : MonoBehaviour
         
         rb.linearVelocity = direction * speed;
     }
+    public void LevelupFin()
+    {
+        levelUp.transform.position = new Vector3(levelUp.transform.position.x+10000, levelUp.transform.position.y, levelUp.transform.position.z) ;
+        Time.timeScale = 1f;
+    }
     void xpManager()
     {
         while(exp >= expToNextLVL)
@@ -73,9 +105,35 @@ public class PlayerMovement : MonoBehaviour
             level++;
             exp = exp-expToNextLVL;
             expToNextLVL = expToNextLVL * 2;
-            
+            levelUp.transform.position = canvas.transform.position;
+            Time.timeScale = 0f;
         }
         xpmask.GetComponent<Image>().fillAmount = (float)exp / expToNextLVL;
+    }
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        if (collision.gameObject.CompareTag("shootable"))
+        {
+            health = health - collision.gameObject.GetComponent<enemybehavior>().damageOutput ;
+            StartCoroutine(playerDam());
+            Instantiate(hurtSFX);
+        }
+
+    }
+    IEnumerator playerDam()
+    {
+        Color temp = sr.color;
+        Color tempcam = cam.GetComponent<Camera>().backgroundColor;
+        yield return new WaitForSeconds(.05f);
+        sr.color = new Color(255, 0, 0);
+        cam.GetComponent<Camera>().backgroundColor = cam.GetComponent<Camera>().backgroundColor + new Color(2, 0, 0);
+        yield return new WaitForSeconds(.05f);
+        sr.color = temp;
+        cam.GetComponent<Camera>().backgroundColor = tempcam;
+        yield return new WaitForSeconds(.05f);
     }
     void staminaManage()
     {
@@ -97,7 +155,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            if (stamina >= 50)
+            if (stamina >= maxStamina)
             {
                 return;
             }
@@ -110,6 +168,10 @@ public class PlayerMovement : MonoBehaviour
     }
         void healthcheck()
     {
+        if(health > Maxhealth)
+        {
+            return;
+        }
         healthmask.GetComponent<Image>().fillAmount = (float)((health) / Maxhealth);
       
         
