@@ -36,6 +36,8 @@ public class PlayerMovement : MonoBehaviour
     public float level;
     public int droprate;
     public float Maxhealth;
+    public Color temp;
+    public Color tempcam;
 
     public void upSpeed()
     {
@@ -66,6 +68,8 @@ public class PlayerMovement : MonoBehaviour
         rb.gravityScale = 0;
         maxSpeed = speed;
         maxStamina = stamina;
+        temp = sr.color;
+        tempcam = cam.GetComponent<Camera>().backgroundColor;
     }
     void Update()
     {
@@ -125,8 +129,6 @@ public class PlayerMovement : MonoBehaviour
     }
     IEnumerator playerDam()
     {
-        Color temp = sr.color;
-        Color tempcam = cam.GetComponent<Camera>().backgroundColor;
         yield return new WaitForSeconds(.05f);
         sr.color = new Color(255, 0, 0);
         cam.GetComponent<Camera>().backgroundColor = cam.GetComponent<Camera>().backgroundColor + new Color(2, 0, 0);
