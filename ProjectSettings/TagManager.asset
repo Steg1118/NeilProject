@@ -8,6 +8,7 @@ TagManager:
   - background
   - Gun
   - obstructDecor
+  - portal1
   layers:
   - Default
   - TransparentFX

@@ -22,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer sr;
     public Animator UIHeadshotAnim;
     public GameObject cam;
+    public GameObject background;
     public GameObject healthmask;
     public GameObject levelUp;
     public GameObject staminamask;
@@ -129,6 +130,11 @@ public class PlayerMovement : MonoBehaviour
             health = health - collision.gameObject.GetComponent<enemybehavior>().damageOutput ;
             StartCoroutine(playerDam());
             Instantiate(hurtSFX);
+        }
+        if (collision.gameObject.CompareTag("portal1"))
+        {
+            transform.position = new Vector3(0f, 0f, 0f);
+            background.GetComponent<AudioSource>().pitch = 0.7f;
         }
 
     }

@@ -149,4 +149,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   sr: {fileID: 5517943619496239611}
+  lowerlevel: 2
+  upperlevel: 4
   layeroffset: 0.76

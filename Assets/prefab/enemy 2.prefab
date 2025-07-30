@@ -156,6 +156,7 @@ MonoBehaviour:
   health: 40
   damageOutput: 6.5
   speed: 13.5
+  wanderspeed: 6.75
   animator: {fileID: 4739696554049924625}
   bloodEffect: {fileID: 6534475914357986293, guid: 6e4691d432cc6f74da8191afe860115a, type: 3}
   deathEffect: {fileID: 5970030504814825703, guid: 768f5a022b842b04dbc48b4c761f873c, type: 3}

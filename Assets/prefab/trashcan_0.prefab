@@ -103,6 +103,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   sr: {fileID: 5557907894406786259}
+  lowerlevel: 2
+  upperlevel: 4
   layeroffset: 0
 --- !u!61 &933729183403500231
 BoxCollider2D:

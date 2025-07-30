@@ -7,6 +7,7 @@ public class enemybehavior : MonoBehaviour
     public float health;
     public float damageOutput;
     public float speed;
+    public float wanderspeed;
     public Animator animator;
     public GameObject bloodEffect;
     public GameObject deathEffect;
@@ -19,13 +20,15 @@ public class enemybehavior : MonoBehaviour
     float bleedangle = 0;
     Color temp;
     public float expdrop;
+    float baseexpdrop;
     public bool aggressive;
     bool moving = false;
+    bool isdead = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        baseexpdrop = expdrop;
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
@@ -38,27 +41,27 @@ public class enemybehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-     
-        if(player.GetComponent<PlayerMovement>().increaselvl == true)
-        {
-            enemyxpscalingtemp();
-        }
+
+        enemyxpscalingtemp();
         if (Vector2.Distance(transform.position, player.transform.position) < reactionRange)
         {
             movement();
         }
         else
         {
-            if (moving == false)
+            if (isdead == false)
             {
-                moving = true;
-                StartCoroutine(wander());
+                if (moving == false)
+                {
+                    moving = true;
+                    StartCoroutine(wander());
+                }
             }
         }
     }
     public void enemyxpscalingtemp()
     {
-        
+        expdrop = baseexpdrop + (player.GetComponent<PlayerMovement>().level * 2);
     }
 
     public void onHit(float damage)
@@ -75,9 +78,9 @@ public class enemybehavior : MonoBehaviour
     IEnumerator wander()
     {
 
-        rb.linearVelocity = direction.normalized * speed;
+        rb.linearVelocity = direction.normalized * wanderspeed;
         direction = new Vector3(Random.Range(-180, 180), Random.Range(-180, 180), transform.position.z);
-        yield return new WaitForSeconds(.5f);
+        yield return new WaitForSeconds(1.2f);
         moving = false;
 
     }
@@ -103,7 +106,7 @@ public class enemybehavior : MonoBehaviour
                 rb.linearVelocity = direction.normalized * speed;
             }
             direction = player.transform.position - gameObject.transform.position;
-             yield return new WaitForSeconds(.5f);
+            yield return new WaitForSeconds(.5f);
             timeElapsed+=0.5f;
         }
        
@@ -145,6 +148,7 @@ public class enemybehavior : MonoBehaviour
     }
     void death()
     {
+        isdead = true;
         player.GetComponent<PlayerMovement>().exp += expdrop;
         Instantiate(deathEffect, transform.position + new Vector3(0f,0f, -2f), Quaternion.Euler(new Vector3(0f, 180f, 0f)));
         sr.sortingOrder = 2;
