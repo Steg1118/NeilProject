@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D rb;
     Animator animator;
     public GameObject hurtSFX;
+    public GameObject enemy;
     public SpriteRenderer sr;
     public Animator UIHeadshotAnim;
     public GameObject cam;

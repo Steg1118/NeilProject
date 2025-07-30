@@ -36,15 +36,15 @@ public class enemybehavior : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        enemyxpscalingtemp();
+        
         if (Vector2.Distance(transform.position, player.transform.position) < reactionRange)
         {
             movement();
         }
     }
-    void enemyxpscalingtemp()
+    public void enemyxpscalingtemp()
     {
-        expdrop = expdrop + (2 * player.GetComponent<PlayerMovement>().level);
+        expdrop = (player.GetComponent<PlayerMovement>().level)*2;
     }
 
     public void onHit(float damage)
