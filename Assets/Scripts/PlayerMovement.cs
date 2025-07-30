@@ -6,6 +6,9 @@ using System.Collections;
 float inputMagnitude = Mathf.Min(inputVector.magnitude, 1);
 inputVector = inputVector.normalized * inputMagnitude;
 skeleton for diagonal speed fix*/
+
+//todo
+//enemy expdrop level scaling, generative world as player moves, add hub world and dialogue
 public class PlayerMovement : MonoBehaviour
 {
     public float speed;
@@ -16,7 +19,6 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D rb;
     Animator animator;
     public GameObject hurtSFX;
-    public GameObject enemy;
     public SpriteRenderer sr;
     public Animator UIHeadshotAnim;
     public GameObject cam;
@@ -39,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
     public float Maxhealth;
     public Color temp;
     public Color tempcam;
+
 
     public void upSpeed()
     {
@@ -102,6 +105,7 @@ public class PlayerMovement : MonoBehaviour
     {
         levelUp.transform.position = new Vector3(levelUp.transform.position.x+10000, levelUp.transform.position.y, levelUp.transform.position.z) ;
         Time.timeScale = 1f;
+
     }
     void xpManager()
     {
@@ -132,10 +136,10 @@ public class PlayerMovement : MonoBehaviour
     {
         yield return new WaitForSeconds(.05f);
         sr.color = new Color(255, 0, 0);
-        cam.GetComponent<Camera>().backgroundColor = cam.GetComponent<Camera>().backgroundColor + new Color(2, 0, 0);
+        //cam.GetComponent<Camera>().backgroundColor = cam.GetComponent<Camera>().backgroundColor + new Color(2, 0, 0);
         yield return new WaitForSeconds(.05f);
         sr.color = temp;
-        cam.GetComponent<Camera>().backgroundColor = tempcam;
+        //cam.GetComponent<Camera>().backgroundColor = tempcam;
         yield return new WaitForSeconds(.05f);
     }
     void staminaManage()

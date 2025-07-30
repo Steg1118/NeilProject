@@ -949,9 +949,9 @@ RectTransform:
   - {fileID: 1735588895}
   - {fileID: 1583082266}
   - {fileID: 1057196794}
-  - {fileID: 110610152}
   - {fileID: 971254724}
   - {fileID: 861706558}
+  - {fileID: 110610152}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -5785,6 +5785,7 @@ MonoBehaviour:
   Maxhealth: 0
   temp: {r: 0, g: 0, b: 0, a: 0}
   tempcam: {r: 0, g: 0, b: 0, a: 0}
+  increaselvl: 0
 --- !u!95 &1792135235
 Animator:
   serializedVersion: 7
@@ -5825,6 +5826,7 @@ GameObject:
   - component: {fileID: 1830673613}
   - component: {fileID: 1830673618}
   - component: {fileID: 1830673617}
+  - component: {fileID: 1830673619}
   m_Layer: 7
   m_Name: background
   m_TagString: background
@@ -6075,7 +6077,7 @@ MonoBehaviour:
   spawnOverlapRadius: 0.5
   spawnCount: 34
   decors:
-  - {fileID: 532000076210208998, guid: a96639a4f9239d642830da4775fb1580, type: 3}
+  - {fileID: 2565852651984142551, guid: 2ddf78a3dc1e39a45954d5c6b8535e0b, type: 3}
 --- !u!114 &1830673616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6125,7 +6127,26 @@ MonoBehaviour:
   player: {fileID: 0}
   timeBetweenSpawns: 20
   decors:
-  - {fileID: 532000076210208998, guid: a96639a4f9239d642830da4775fb1580, type: 3}
+  - {fileID: 2565852651984142551, guid: 2ddf78a3dc1e39a45954d5c6b8535e0b, type: 3}
+--- !u!114 &1830673619
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1830673606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68f0daf27c9b78447b997b6912f45754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnRadius: 100
+  spawnCount: 2
+  usingplayerstats: 0
+  player: {fileID: 0}
+  timeBetweenSpawns: 40
+  decors:
+  - {fileID: 4919621734398715937, guid: 524d3c400c1c7e5499e4346e5b47d9fa, type: 3}
 --- !u!1 &1842755477
 GameObject:
   m_ObjectHideFlags: 0

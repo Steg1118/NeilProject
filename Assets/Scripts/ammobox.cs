@@ -5,6 +5,7 @@ public class ammobox : MonoBehaviour
     public GunMovement gunscript;
     bool collected = false;
     public int ammoReplenish;
+    public GameObject sfx;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +30,7 @@ public class ammobox : MonoBehaviour
         {
             collected = true;
             gunscript.ammoStored += ammoReplenish;
+            Instantiate(sfx);
             Destroy(gameObject);
         }
     }

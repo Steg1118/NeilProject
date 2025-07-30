@@ -26,6 +26,7 @@ public class GunMovement : MonoBehaviour
     public void upGunCap()
     {
         ammoCapacity++;
+        damagedealt += 0.25f;
     }
     void Start()
     {

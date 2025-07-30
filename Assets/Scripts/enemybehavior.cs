@@ -25,26 +25,40 @@ public class enemybehavior : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
         animator.SetBool("dead", false);
         temp = sr.color;
         player = GameObject.FindGameObjectWithTag("Player");
+        expdrop += player.GetComponent<PlayerMovement>().level * 2;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+     
+        if(player.GetComponent<PlayerMovement>().increaselvl == true)
+        {
+            enemyxpscalingtemp();
+        }
         if (Vector2.Distance(transform.position, player.transform.position) < reactionRange)
         {
             movement();
         }
+        else
+        {
+            if (moving == false)
+            {
+                moving = true;
+                StartCoroutine(wander());
+            }
+        }
     }
     public void enemyxpscalingtemp()
     {
-        expdrop = (player.GetComponent<PlayerMovement>().level)*2;
+        
     }
 
     public void onHit(float damage)
@@ -58,7 +72,15 @@ public class enemybehavior : MonoBehaviour
         bleed();
        
     }
-    
+    IEnumerator wander()
+    {
+
+        rb.linearVelocity = direction.normalized * speed;
+        direction = new Vector3(Random.Range(-180, 180), Random.Range(-180, 180), transform.position.z);
+        yield return new WaitForSeconds(.5f);
+        moving = false;
+
+    }
     void movement()
     {
         if (moving == false)

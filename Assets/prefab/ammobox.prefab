@@ -50,6 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gunscript: {fileID: 0}
   ammoReplenish: 0
+  sfx: {fileID: 0}
 --- !u!212 &5871996606707472458
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -119,6 +120,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gunscript: {fileID: 0}
   ammoReplenish: 5
+  sfx: {fileID: 7085323423676238689, guid: 560a1d99ad553e2428321c79d7f9a9a2, type: 3}
 --- !u!61 &3487085041273610746
 BoxCollider2D:
   m_ObjectHideFlags: 0
