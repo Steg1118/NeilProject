@@ -33,7 +33,8 @@ public class GunMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         gunAudio = GetComponent<AudioSource>();
         animator.SetFloat("GunState", 1);
-        defaultt = player.transform.position + new Vector3(gunDistance, 0f, 0f); 
+        defaultt = player.transform.position + new Vector3(gunDistance, 0f, 0f);
+        Debug.Log("Start defaultt offset: " + defaultt);
     }
 
     // Update is called once per frame

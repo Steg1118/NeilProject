@@ -8,6 +8,7 @@ inputVector = inputVector.normalized * inputMagnitude;
 skeleton for diagonal speed fix*/
 
 //todo
+//reload speed/maybe minigame
 //enemy expdrop level scaling, generative world as player moves, add hub world and dialogue
 public class PlayerMovement : MonoBehaviour
 {
@@ -131,11 +132,11 @@ public class PlayerMovement : MonoBehaviour
             StartCoroutine(playerDam());
             Instantiate(hurtSFX);
         }
-        if (collision.gameObject.CompareTag("portal1"))
-        {
-            transform.position = new Vector3(0f, 0f, 0f);
-            background.GetComponent<AudioSource>().pitch = 0.7f;
-        }
+        //if (collision.gameObject.CompareTag("portal1"))
+        //{
+        //    transform.position = new Vector3(0f, 0f, 0f);
+        //    background.GetComponent<AudioSource>().pitch = 0.7f;
+        //}
 
     }
     IEnumerator playerDam()
