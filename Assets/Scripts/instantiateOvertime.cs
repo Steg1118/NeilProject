@@ -32,7 +32,7 @@ public class instantiateOvertime : MonoBehaviour
         { 
             for (int i = 0; i < spawnCount; i++)
             {
-                Vector2 randomPos = Random.insideUnitCircle * spawnRadius;
+                Vector2 randomPos = new Vector2 (player.transform.position.x,player.transform.position.y) + Random.insideUnitCircle * spawnRadius;
                 Instantiate(decor, randomPos, decor.transform.rotation);
             }
 
