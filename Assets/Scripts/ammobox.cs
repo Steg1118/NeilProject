@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class ammobox : MonoBehaviour
 {
-    public GunMovement gunscript;
+    public PlayerMovement pscript;
     bool collected = false;
     public int ammoReplenish;
     public GameObject sfx;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameObject gunObject = GameObject.FindWithTag("Gun");
-        gunscript = gunObject.GetComponent<GunMovement>();
+        GameObject gunObject = GameObject.FindWithTag("Player");
+        pscript = gunObject.GetComponent<PlayerMovement>();
     }
 
     // Update is called once per frame
@@ -29,7 +29,7 @@ public class ammobox : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             collected = true;
-            gunscript.ammoStored += ammoReplenish;
+            pscript.ammoStored += ammoReplenish;
             Instantiate(sfx);
             Destroy(gameObject);
         }

@@ -3,7 +3,7 @@ using TMPro;
 public class AmmoUi : MonoBehaviour
 {
     TextMeshProUGUI tmp;
-    public GunMovement gunscript;
+    public PlayerMovement pscript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,6 +14,6 @@ public class AmmoUi : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        tmp.text = gunscript.ammoCount + "/" + gunscript.ammoStored;
+        tmp.text = pscript.ammoCount + "/" + pscript.ammoStored;
     }
 }

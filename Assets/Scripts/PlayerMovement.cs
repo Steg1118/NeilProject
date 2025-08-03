@@ -47,6 +47,10 @@ public class PlayerMovement : MonoBehaviour
     int DetecLevel = 0;
     Color temp;
     public Animator InvAnim;
+    public int ammoCount;
+    public int ammoStored;
+    public int ammoCapacity;
+    public float damagedealt;
 
 
     public void upSpeed()

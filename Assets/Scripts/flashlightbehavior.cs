@@ -9,6 +9,7 @@ public class flashlightbehavior : MonoBehaviour
     public Animator animator;
     public float flashDistance;
     public float storedState;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
@@ -91,7 +92,8 @@ public class flashlightbehavior : MonoBehaviour
         }
         transform.position = player.transform.position + defaultt;
     }
- 
+   
+
 
     float normalh()
     {

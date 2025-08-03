@@ -9,7 +9,6 @@ public class GunMovement : MonoBehaviour
     public Vector3 defaultt;
     public Animator animator;
     public float shotDistance;
-    public float damagedealt;
     public LayerMask hitLayers;
     public AudioSource gunAudio;
     public AudioClip gunshotClip;
@@ -19,24 +18,23 @@ public class GunMovement : MonoBehaviour
     public float shakeduration;
     public GameObject sparkPrefab;
     public float gunDistance;
-    public int ammoCount;
-    public int ammoStored;
-    public int ammoCapacity;
     public float storedState;
+    PlayerMovement playerscript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public void upGunCap()
-    {
-        ammoCapacity++;
-        damagedealt += 0.25f;
-    }
+    
     void Start()
     {
         animator = GetComponent<Animator>();
         gunAudio = GetComponent<AudioSource>();
         defaultt = new Vector3(gunDistance,0,0);
+        playerscript = player.GetComponent<PlayerMovement>();
     }
-  
 
+    public void upGunCap()
+    {
+        playerscript.ammoCapacity++;
+        playerscript.damagedealt += 0.25f;
+    }
     // Update is called once per frame
     void Update()
     {
@@ -111,36 +109,36 @@ public class GunMovement : MonoBehaviour
     }
     void Reload()
     {
-        if (ammoStored == 0)
+        if (playerscript.ammoStored == 0)
         {
             return;
         }
         if (Time.timeScale == 0f)
             return;
         Instantiate(reloadeffect);
-        if (ammoCapacity <= ammoStored)
+        if (playerscript.ammoCapacity <= playerscript.ammoStored)
         {
-            ammoStored = ammoStored - (ammoCapacity - ammoCount);
-            ammoCount = ammoCapacity;
+            playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
+            playerscript.ammoCount = playerscript.ammoCapacity;
         }
         else
         {
-            if((ammoCount + ammoStored) < ammoCapacity)//ifthe relaod is gonna be smaller than capacity
+            if((playerscript.ammoCount + playerscript.ammoStored) < playerscript.ammoCapacity)//ifthe relaod is gonna be smaller than capacity
             {
-                ammoCount = ammoCount + ammoStored;
-                ammoStored = 0;
+                playerscript.ammoCount = playerscript.ammoCount + playerscript.ammoStored;
+                playerscript.ammoStored = 0;
             }
             else
             {
-                ammoStored = ammoStored - (ammoCapacity - ammoCount);
-                ammoCount = ammoCapacity;  
+                playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
+                playerscript.ammoCount = playerscript.ammoCapacity;  
             }
         }
     }
 
     void Shoot()
     {
-        if (ammoCount == 0)
+        if (playerscript.ammoCount == 0)
         {
             Instantiate(click);
             return;
@@ -151,7 +149,7 @@ public class GunMovement : MonoBehaviour
         gunAudio.PlayOneShot(gunshotClip);
         camshake();
         sparkParticle();
-        ammoCount--;
+        playerscript.ammoCount--;
 
         Vector2 origin = transform.position;
         Vector2 directionshot = new Vector2(0f,0f);
@@ -212,7 +210,7 @@ public class GunMovement : MonoBehaviour
                 enemybehavior enemyscript = hit.collider.GetComponent<enemybehavior>();
                 if (enemyscript != null)
                 {
-                    enemyscript.onHit(damagedealt);
+                    enemyscript.onHit(playerscript.damagedealt);
                 }
             }
         }
