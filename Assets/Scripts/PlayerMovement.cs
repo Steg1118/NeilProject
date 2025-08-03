@@ -31,6 +31,8 @@ public class PlayerMovement : MonoBehaviour
     public GameObject deathscreen;
     public GameObject canvas;
     public GameObject laugh;
+    public GameObject gun;
+    public GameObject flash;
     public Vector2 direction;
     public float health;
     public float stamina;
@@ -41,8 +43,8 @@ public class PlayerMovement : MonoBehaviour
     public float level;
     public int droprate;
     public float Maxhealth;
-    public Color temp;
-    public Color tempcam;
+    Color temp;
+    public Animator InvAnim;
 
 
     public void upSpeed()
@@ -51,6 +53,22 @@ public class PlayerMovement : MonoBehaviour
         maxSpeed = speed;
         sprintSpeed = sprintSpeed + 0.05f;
     }
+    public void switchHeld()
+    {
+        if(InvAnim.GetInteger("ItemID") == 1)
+        {
+            InvAnim.SetInteger("ItemID", 2);
+            transform.Find("Gun").gameObject.SetActive(false);
+            transform.Find("flashlight_0").gameObject.SetActive(true);
+        }
+        else if(InvAnim.GetInteger("ItemID") == 2)
+        {
+            InvAnim.SetInteger("ItemID", 1);
+            transform.Find("flashlight_0").gameObject.SetActive(false);
+            transform.Find("Gun").gameObject.SetActive(true);
+        }
+    }
+
     public void updrops()
     {
         droprate ++;
@@ -75,7 +93,6 @@ public class PlayerMovement : MonoBehaviour
         maxSpeed = speed;
         maxStamina = stamina;
         temp = sr.color;
-        tempcam = cam.GetComponent<Camera>().backgroundColor;
     }
     void Update()
     {
@@ -85,7 +102,7 @@ public class PlayerMovement : MonoBehaviour
         xpManager();
         staminaManage();
 
-        if (Input.GetKeyDown(KeyCode.F))
+        if (Input.GetKeyDown(KeyCode.G))
         {
             if (animator.GetBool("dance") == true)
             {
@@ -95,6 +112,10 @@ public class PlayerMovement : MonoBehaviour
             {
                 animator.SetBool("dance", true);
             }
+        }
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            switchHeld();
         }
     }
 
@@ -143,10 +164,8 @@ public class PlayerMovement : MonoBehaviour
     {
         yield return new WaitForSeconds(.05f);
         sr.color = new Color(255, 0, 0);
-        //cam.GetComponent<Camera>().backgroundColor = cam.GetComponent<Camera>().backgroundColor + new Color(2, 0, 0);
         yield return new WaitForSeconds(.05f);
         sr.color = temp;
-        //cam.GetComponent<Camera>().backgroundColor = tempcam;
         yield return new WaitForSeconds(.05f);
     }
     void staminaManage()

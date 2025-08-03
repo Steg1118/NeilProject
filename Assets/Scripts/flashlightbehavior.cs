@@ -8,14 +8,15 @@ public class flashlightbehavior : MonoBehaviour
     public Vector3 defaultt;
     public Animator animator;
     public float flashDistance;
+    public float storedState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Start()
     {
         animator = GetComponent<Animator>();
-        animator.SetInteger("FlashState", 1);
-        defaultt = player.transform.position + new Vector3(flashDistance, 0f, 0f);
-        Debug.Log("Start defaultt offset: " + defaultt);
+        defaultt = new Vector3(flashDistance, 0f, 0f);
+        FlashDirection();
+
     }
 
     // Update is called once per frame
@@ -27,10 +28,29 @@ public class flashlightbehavior : MonoBehaviour
 
 
         FlashDirection();
-
-
+        animStore();
 
     }
+    void animStore()
+    {
+        if ((defaultt.x == flashDistance) && (defaultt.y == 0))//right == 1
+        {
+            animator.SetInteger("FlashState", 1);
+        }
+        if ((defaultt.x == -flashDistance) && (defaultt.y == 0))//left == 2
+        {
+            animator.SetInteger("FlashState", 2);
+        }
+        if ((defaultt.x == 0) && (defaultt.y == -flashDistance))//down ==3
+        {
+            animator.SetInteger("FlashState", 3);
+        }
+        if ((defaultt.x == 0) && (defaultt.y == flashDistance))//up == 4
+        {
+            animator.SetInteger("FlashState", 4);
+        }
+    }
+
     void FlashDirection()
     {
         if (Time.timeScale == 0f)
@@ -39,13 +59,13 @@ public class flashlightbehavior : MonoBehaviour
         {
             animator.SetInteger("FlashState", 1);
             light.transform.position = new Vector3 (transform.position.x + flashDistance, transform.position.y, transform.position.z);
-            light.transform.rotation = Quaternion.Euler(new Vector3(0, 90, 0));
+            light.transform.rotation = Quaternion.Euler(new Vector3(0, 0, 0));
         }
         if ((direction.x == -flashDistance) && (direction.y == 0))//left == 2
         {
             animator.SetInteger("FlashState", 2);
             light.transform.position = new Vector3(transform.position.x - flashDistance, transform.position.y, transform.position.z);
-            light.transform.rotation = Quaternion.Euler(new Vector3(0, -90, 0));
+            light.transform.rotation = Quaternion.Euler(new Vector3(0, 0, -180));
         }
         if ((direction.x == 0) && (direction.y == -flashDistance))//down ==3
         {

@@ -3387,11 +3387,12 @@ MonoBehaviour:
 
     R to reload
 
-    Esc to Pause
+    C to Pause/access Inventory
 
     Lshift to Sprint
 
-    E to interact'
+    E
+    to interact'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a4604868381723418461aceb0547bcc, type: 2}
   m_sharedMaterial: {fileID: -8961128491426679731, guid: 7a4604868381723418461aceb0547bcc, type: 2}

@@ -22,6 +22,7 @@ public class GunMovement : MonoBehaviour
     public int ammoCount;
     public int ammoStored;
     public int ammoCapacity;
+    public float storedState;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void upGunCap()
     {
@@ -32,10 +33,9 @@ public class GunMovement : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         gunAudio = GetComponent<AudioSource>();
-        animator.SetFloat("GunState", 1);
-        defaultt = player.transform.position + new Vector3(gunDistance, 0f, 0f);
-        Debug.Log("Start defaultt offset: " + defaultt);
+        defaultt = new Vector3(gunDistance,0,0);
     }
+  
 
     // Update is called once per frame
     void Update()
@@ -44,7 +44,7 @@ public class GunMovement : MonoBehaviour
     
         direction = new Vector3(normalh(), normalv(), 0f);
 
-
+        animStore();
         GunDirection();
 
 
@@ -56,6 +56,25 @@ public class GunMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             Shoot();
+        }
+    }
+    void animStore()
+    {
+        if ((defaultt.x == gunDistance) && (defaultt.y == 0))//right == 1
+        {
+            animator.SetFloat("GunState", 1);
+        }
+        if ((defaultt.x == -gunDistance) && (defaultt.y == 0))//left == 2
+        {
+            animator.SetFloat("GunState", 2);
+        }
+        if ((defaultt.x == 0) && (defaultt.y == -gunDistance))//down ==3
+        {
+            animator.SetFloat("GunState", 3);
+        }
+        if ((defaultt.x == 0) && (defaultt.y == gunDistance))//up == 4
+        {
+            animator.SetFloat("GunState", 4);
         }
     }
     void GunDirection()
