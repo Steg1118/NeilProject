@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-
+using UnityEngine.Rendering.Universal;
 /*Vector2D inputVector = #########;
 float inputMagnitude = Mathf.Min(inputVector.magnitude, 1);
 inputVector = inputVector.normalized * inputMagnitude;
@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer sr;
     public Animator UIHeadshotAnim;
     public GameObject cam;
+    public GameObject light;
     public GameObject background;
     public GameObject healthmask;
     public GameObject levelUp;
@@ -43,6 +44,7 @@ public class PlayerMovement : MonoBehaviour
     public float level;
     public int droprate;
     public float Maxhealth;
+    int DetecLevel = 0;
     Color temp;
     public Animator InvAnim;
 
@@ -69,9 +71,12 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    public void updrops()
+    public void upDetec()
     {
+        DetecLevel++;
         droprate ++;
+        light.GetComponent<Light2D>().pointLightOuterRadius += (0.5f / DetecLevel);
+        light.GetComponent<Light2D>().intensity += (0.51f / DetecLevel);
     }
     public void upHp()
     {

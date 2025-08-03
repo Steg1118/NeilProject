@@ -343,7 +343,7 @@ GameObject:
   - component: {fileID: 106535042}
   - component: {fileID: 106535041}
   m_Layer: 5
-  m_Name: spawnrates
+  m_Name: Detection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1904,11 +1904,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spawnRadius: 100
-  decorsSpawnCount: e8030000320000003200000019000000
+  decorsSpawnCount: e8030000e8030000e803000019000000
   spawnOverlapRadius:
   - 7
-  - 0.5
-  - 0.5
+  - 0.7
+  - 0.7
   - 2
   usedTiles: []
   decors:
@@ -2828,7 +2828,7 @@ MonoBehaviour:
   m_LightType: 4
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0
-  m_Color: {r: 0.02745098, g: 0.02745098, b: 0.02745098, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -5102,7 +5102,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1792135234}
         m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
-        m_MethodName: updrops
+        m_MethodName: upDetec
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5698,6 +5698,7 @@ MonoBehaviour:
   sr: {fileID: 2076683858}
   UIHeadshotAnim: {fileID: 2138472751}
   cam: {fileID: 519420028}
+  light: {fileID: 240355501}
   background: {fileID: 1830673606}
   healthmask: {fileID: 544960870}
   levelUp: {fileID: 861706557}
