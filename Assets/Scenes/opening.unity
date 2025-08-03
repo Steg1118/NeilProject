@@ -525,6 +525,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 720e03958b4503a42bde4d7b7e17dad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Inventory: {fileID: 0}
+  canvas: {fileID: 0}
 --- !u!114 &132080528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1181,6 +1183,7 @@ MonoBehaviour:
   ammoCount: 0
   ammoStored: 0
   ammoCapacity: 5
+  storedState: 0
 --- !u!95 &224340796
 Animator:
   serializedVersion: 7
@@ -3392,7 +3395,12 @@ MonoBehaviour:
     Lshift to Sprint
 
     E
-    to interact'
+    to interact
+
+    F to quickswap instead of using inventory
+
+    G to Celebrate
+    :D'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7a4604868381723418461aceb0547bcc, type: 2}
   m_sharedMaterial: {fileID: -8961128491426679731, guid: 7a4604868381723418461aceb0547bcc, type: 2}
@@ -5720,6 +5728,7 @@ MonoBehaviour:
   sr: {fileID: 2076683858}
   UIHeadshotAnim: {fileID: 2138472751}
   cam: {fileID: 519420028}
+  light: {fileID: 0}
   background: {fileID: 0}
   healthmask: {fileID: 544960870}
   levelUp: {fileID: 861706557}
@@ -5728,6 +5737,8 @@ MonoBehaviour:
   deathscreen: {fileID: 110610151}
   canvas: {fileID: 132080526}
   laugh: {fileID: 4820380573588097616, guid: e9998ca048e8b364c9f2fc36ca207e2d, type: 3}
+  gun: {fileID: 0}
+  flash: {fileID: 0}
   direction: {x: 0, y: 0}
   health: 50
   stamina: 50
@@ -5738,8 +5749,7 @@ MonoBehaviour:
   level: 1
   droprate: 0
   Maxhealth: 0
-  temp: {r: 0, g: 0, b: 0, a: 0}
-  tempcam: {r: 0, g: 0, b: 0, a: 0}
+  InvAnim: {fileID: 0}
 --- !u!95 &1792135235
 Animator:
   serializedVersion: 7
