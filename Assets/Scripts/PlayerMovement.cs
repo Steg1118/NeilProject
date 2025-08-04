@@ -14,7 +14,7 @@ public class PlayerMovement : MonoBehaviour
 {
     public float speed;
     public float sprintSpeed;
-   
+    public float reloadWalkSpeed;
     float maxSpeed;
     float maxStamina;
     Rigidbody2D rb;
@@ -45,6 +45,10 @@ public class PlayerMovement : MonoBehaviour
     public int droprate;
     public float Maxhealth;
     int DetecLevel = 0;
+    int PotenLevel = 0;
+    int FortLevel = 0;
+    int PaceLevel = 0;
+    public int TechLevel = 0;
     Color temp;
     public Animator InvAnim;
     public int ammoCount;
@@ -55,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void upSpeed()
     {
+        PaceLevel++;
         speed = speed + 0.05f;
         maxSpeed = speed;
         sprintSpeed = sprintSpeed + 0.05f;
@@ -84,11 +89,13 @@ public class PlayerMovement : MonoBehaviour
     }
     public void upHp()
     {
+        PotenLevel++;
         Maxhealth += 5f;
         health = Maxhealth;
     }
     public void upStamina()
     {
+        FortLevel++;
         maxStamina += 5f;
         staminaRegen += 0.01f;
     }
