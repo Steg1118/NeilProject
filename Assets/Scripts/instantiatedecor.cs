@@ -32,7 +32,7 @@ public class instantiatedecor : MonoBehaviour
     }
     void renderTrees()
     {
-        if (Vector3.Distance(currPos, player.transform.position) > (spawnRadius))
+        if (Vector3.Distance(currPos, player.transform.position) > (spawnRadius-20))
         {
             if (Mathf.Abs(player.transform.position.y - currPos.y) > Mathf.Abs(player.transform.position.x - currPos.x))
             {

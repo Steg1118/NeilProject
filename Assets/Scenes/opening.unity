@@ -5989,18 +5989,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 4
   sprintSpeed: 6
+  reloadWalkSpeed: 2
   hurtSFX: {fileID: 1978416620655586771, guid: 60f97310df4c08841820843a41777b81, type: 3}
   sr: {fileID: 2076683858}
-  UIHeadshotAnim: {fileID: 0}
+  UIHeadshotAnim: {fileID: 80264489}
   cam: {fileID: 519420028}
-  light: {fileID: 0}
-  background: {fileID: 0}
-  healthmask: {fileID: 0}
-  levelUp: {fileID: 0}
-  staminamask: {fileID: 0}
-  xpmask: {fileID: 0}
-  deathscreen: {fileID: 0}
-  canvas: {fileID: 0}
+  light: {fileID: 240355501}
+  background: {fileID: 328088184}
+  healthmask: {fileID: 112328730}
+  levelUp: {fileID: 404994816}
+  staminamask: {fileID: 1592424151}
+  xpmask: {fileID: 451748707}
+  deathscreen: {fileID: 2077091258}
+  canvas: {fileID: 1635899604}
   laugh: {fileID: 4820380573588097616, guid: e9998ca048e8b364c9f2fc36ca207e2d, type: 3}
   gun: {fileID: 0}
   flash: {fileID: 0}
@@ -6018,8 +6019,8 @@ MonoBehaviour:
   InvAnim: {fileID: 0}
   ammoCount: 0
   ammoStored: 0
-  ammoCapacity: 0
-  damagedealt: 0
+  ammoCapacity: 5
+  damagedealt: 10
 --- !u!95 &1792135235
 Animator:
   serializedVersion: 7
