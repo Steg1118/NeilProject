@@ -122,16 +122,19 @@ public class GunMovement : MonoBehaviour
     }
     IEnumerator ReloadHelper()
     {
-        float temp = player.GetComponent<PlayerMovement>().speed;
-        float temp2 = player.GetComponent<PlayerMovement>().sprintSpeed;
-        float temp3 = player.GetComponent<PlayerMovement>().staminaRegen;
-        player.GetComponent<PlayerMovement>().speed = player.GetComponent<PlayerMovement>().reloadWalkSpeed;
-        player.GetComponent<PlayerMovement>().sprintSpeed = player.GetComponent<PlayerMovement>().reloadWalkSpeed + 0.5f;
-        player.GetComponent<PlayerMovement>().staminaRegen = 0;
-        yield return new WaitForSeconds(1f);
-        player.GetComponent<PlayerMovement>().speed = temp;
-        player.GetComponent<PlayerMovement>().sprintSpeed = temp2;
-        player.GetComponent<PlayerMovement>().staminaRegen = temp3;
+        if (player.GetComponent<PlayerMovement>().staminaRegen != 0)
+        {
+            float temp = player.GetComponent<PlayerMovement>().speed;
+            float temp2 = player.GetComponent<PlayerMovement>().sprintSpeed;
+            float temp3 = player.GetComponent<PlayerMovement>().staminaRegen;
+            player.GetComponent<PlayerMovement>().speed = player.GetComponent<PlayerMovement>().reloadWalkSpeed;
+            player.GetComponent<PlayerMovement>().sprintSpeed = player.GetComponent<PlayerMovement>().reloadWalkSpeed + 0.5f;
+            player.GetComponent<PlayerMovement>().staminaRegen = 0;
+            yield return new WaitForSeconds(1f);
+            player.GetComponent<PlayerMovement>().speed = temp;
+            player.GetComponent<PlayerMovement>().sprintSpeed = temp2;
+            player.GetComponent<PlayerMovement>().staminaRegen = temp3;
+        }
 
         if (playerscript.ammoCapacity <= playerscript.ammoStored)
         {
