@@ -119,24 +119,6 @@ public class GunMovement : MonoBehaviour
 
         StartCoroutine(ReloadHelper());
         Instantiate(reloadeffect);
-        if (playerscript.ammoCapacity <= playerscript.ammoStored)
-        {
-            playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
-            playerscript.ammoCount = playerscript.ammoCapacity;
-        }
-        else
-        {
-            if((playerscript.ammoCount + playerscript.ammoStored) < playerscript.ammoCapacity)//ifthe relaod is gonna be smaller than capacity
-            {
-                playerscript.ammoCount = playerscript.ammoCount + playerscript.ammoStored;
-                playerscript.ammoStored = 0;
-            }
-            else
-            {
-                playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
-                playerscript.ammoCount = playerscript.ammoCapacity;  
-            }
-        }
     }
     IEnumerator ReloadHelper()
     {
@@ -150,6 +132,25 @@ public class GunMovement : MonoBehaviour
         player.GetComponent<PlayerMovement>().speed = temp;
         player.GetComponent<PlayerMovement>().sprintSpeed = temp2;
         player.GetComponent<PlayerMovement>().staminaRegen = temp3;
+
+        if (playerscript.ammoCapacity <= playerscript.ammoStored)
+        {
+            playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
+            playerscript.ammoCount = playerscript.ammoCapacity;
+        }
+        else
+        {
+            if ((playerscript.ammoCount + playerscript.ammoStored) < playerscript.ammoCapacity)//ifthe relaod is gonna be smaller than capacity
+            {
+                playerscript.ammoCount = playerscript.ammoCount + playerscript.ammoStored;
+                playerscript.ammoStored = 0;
+            }
+            else
+            {
+                playerscript.ammoStored = playerscript.ammoStored - (playerscript.ammoCapacity - playerscript.ammoCount);
+                playerscript.ammoCount = playerscript.ammoCapacity;
+            }
+        }
     }
 
     void Shoot()
