@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0341aec06567214caa8fa29eb78dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gunscript: {fileID: 0}
+  pscript: {fileID: 0}
   ammoReplenish: 0
   sfx: {fileID: 0}
 --- !u!212 &3555857066357941981
@@ -94,7 +94,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 9a9dc3f8475132b479f6428ee81fa5a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -118,7 +118,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0341aec06567214caa8fa29eb78dcc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gunscript: {fileID: 0}
+  pscript: {fileID: 0}
   ammoReplenish: 5
   sfx: {fileID: 7085323423676238689, guid: 560a1d99ad553e2428321c79d7f9a9a2, type: 3}
 --- !u!61 &2858296224578062947
@@ -304,7 +304,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 258ac223234c4fe47966ad5844f85f35, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
