@@ -4,7 +4,24 @@ using UnityEngine;
 public class SaveLoadManager : MonoBehaviour
 {
     public GameObject player;
+    void Start()
+    {
+        string path = Path.Combine(Application.persistentDataPath, "PlayerData.json");
 
+        if (File.Exists(path))
+        {
+            Debug.Log("Save file found. Loading game.");
+            loadGame();
+        }
+        else
+        {
+            Debug.Log("No save file found. Skipping LoadGame.");
+        }
+    }
+    void Update()
+    {
+        saveGame();
+    }
     public void saveGame()
     {
         SaveData data = new SaveData();

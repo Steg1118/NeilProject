@@ -2423,51 +2423,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358012078}
   m_CullTransparentMesh: 1
---- !u!1 &373436398
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 373436400}
-  - component: {fileID: 373436399}
-  m_Layer: 0
-  m_Name: SaveManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &373436399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373436398}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 348478060f7de44b497ae14c5d7bec38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
---- !u!4 &373436400
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 373436398}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &404994816
 GameObject:
   m_ObjectHideFlags: 0
@@ -6683,13 +6638,13 @@ MonoBehaviour:
   background: {fileID: 328088184}
   healthmask: {fileID: 112328730}
   levelUp: {fileID: 404994816}
-  staminamask: {fileID: 1592424151}
-  xpmask: {fileID: 451748707}
+  staminamask: {fileID: 277950379}
+  xpmask: {fileID: 214516468}
   deathscreen: {fileID: 2077091258}
   canvas: {fileID: 1635899604}
   laugh: {fileID: 4820380573588097616, guid: e9998ca048e8b364c9f2fc36ca207e2d, type: 3}
-  gun: {fileID: 0}
-  flash: {fileID: 0}
+  gun: {fileID: 144976883}
+  flash: {fileID: 1034685186}
   direction: {x: 0, y: 0}
   health: 50
   stamina: 50
@@ -8053,4 +8008,3 @@ SceneRoots:
   - {fileID: 4978171630773113978}
   - {fileID: 704195248}
   - {fileID: 593312095}
-  - {fileID: 373436400}
