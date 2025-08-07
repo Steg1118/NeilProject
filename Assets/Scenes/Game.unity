@@ -822,9 +822,9 @@ GameObject:
   - component: {fileID: 157453063}
   - component: {fileID: 157453065}
   - component: {fileID: 157453066}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: shadow_0
-  m_TagString: Untagged
+  m_TagString: player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3318,8 +3318,8 @@ RectTransform:
   m_GameObject: {fileID: 905001083}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 3.06, y: 3.06, z: 3.06}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 3.08, y: 3.06, z: 3.06}
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 544960871}
   m_Father: {fileID: 1583082266}
@@ -5970,7 +5970,7 @@ GameObject:
   - component: {fileID: 1792135234}
   - component: {fileID: 1792135231}
   - component: {fileID: 1792135235}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -7031,9 +7031,9 @@ GameObject:
   - component: {fileID: 2076683857}
   - component: {fileID: 2076683858}
   - component: {fileID: 2076683859}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: neilidle-ig_0
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

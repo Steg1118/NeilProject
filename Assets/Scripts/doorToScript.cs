@@ -3,11 +3,14 @@ using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-public class doorToGame : MonoBehaviour
+public class doorToScript : MonoBehaviour
 {
     public float shotDistance;
     public LayerMask hitLayers;
+    public bool DetectNorth;
+    private int dir = 1;
     public Animator anim;
+    public string scene;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,10 +20,18 @@ public class doorToGame : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (DetectNorth)
+        {
+            dir = 1;
+        }
+        else
+        {
+            dir = -1;
+        }
 
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x,transform.position.y), Vector2.up, shotDistance, hitLayers);
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x,transform.position.y), dir * Vector2.up, shotDistance, hitLayers);
 
-        Debug.DrawRay(new Vector2(transform.position.x, transform.position.y), Vector2.up, new Color(1,0,0), 3f);
+        Debug.DrawRay(new Vector2(transform.position.x, transform.position.y), dir * Vector2.up, new Color(1,0,0), 3f);
 
         if (hit.collider != null)
         {
@@ -31,7 +42,7 @@ public class doorToGame : MonoBehaviour
                 anim.SetBool("prompt", true);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
-                    SceneManager.LoadScene("Game");
+                    SceneManager.LoadScene(scene);
                     Time.timeScale = 1;
                 }
             }

@@ -7283,6 +7283,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 303837763339733847, guid: 862c05b0a8169644fa135ae99ef99125, type: 3}
+      propertyPath: scene
+      value: Game
+      objectReference: {fileID: 0}
+    - target: {fileID: 303837763339733847, guid: 862c05b0a8169644fa135ae99ef99125, type: 3}
+      propertyPath: DetectNorth
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3594641681727517330, guid: 862c05b0a8169644fa135ae99ef99125, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.51
