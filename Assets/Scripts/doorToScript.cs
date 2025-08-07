@@ -7,6 +7,7 @@ using UnityEditor;
 #endif
 public class doorToScript : MonoBehaviour
 {
+    private SaveLoadManager SaveManager;
     public float shotDistance;
     public LayerMask hitLayers;
     public bool DetectNorth;
@@ -38,6 +39,7 @@ public class doorToScript : MonoBehaviour
     }
     void Start()
     {
+        SaveManager = FindFirstObjectByType<SaveLoadManager>();
         anim = gameObject.GetComponent<Animator>();
         if (setSeed == false)
         {
@@ -74,6 +76,7 @@ public class doorToScript : MonoBehaviour
                 anim.SetBool("prompt", true);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
+                    SaveManager.saveGame();
                     SceneManager.LoadScene(interiorScene);
                     Time.timeScale = 1;
                 }

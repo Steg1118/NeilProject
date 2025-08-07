@@ -2423,6 +2423,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358012078}
   m_CullTransparentMesh: 1
+--- !u!1 &373436398
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 373436400}
+  - component: {fileID: 373436399}
+  m_Layer: 0
+  m_Name: SaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &373436399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373436398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348478060f7de44b497ae14c5d7bec38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+--- !u!4 &373436400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 373436398}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &404994816
 GameObject:
   m_ObjectHideFlags: 0
@@ -6628,6 +6673,8 @@ MonoBehaviour:
   speed: 4
   sprintSpeed: 6
   reloadWalkSpeed: 2
+  maxSpeed: 0
+  maxStamina: 0
   hurtSFX: {fileID: 1978416620655586771, guid: 60f97310df4c08841820843a41777b81, type: 3}
   sr: {fileID: 2076683858}
   UIHeadshotAnim: {fileID: 80264489}
@@ -6653,6 +6700,10 @@ MonoBehaviour:
   level: 1
   droprate: 0
   Maxhealth: 0
+  DetecLevel: 0
+  PotenLevel: 0
+  FortLevel: 0
+  PaceLevel: 0
   TechLevel: 0
   InvAnim: {fileID: 0}
   ammoCount: 0
@@ -8002,3 +8053,4 @@ SceneRoots:
   - {fileID: 4978171630773113978}
   - {fileID: 704195248}
   - {fileID: 593312095}
+  - {fileID: 373436400}

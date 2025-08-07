@@ -15,8 +15,8 @@ public class PlayerMovement : MonoBehaviour
     public float speed;
     public float sprintSpeed;
     public float reloadWalkSpeed;
-    float maxSpeed;
-    float maxStamina;
+    [HideInInspector] public float maxSpeed;
+    [HideInInspector] public float maxStamina;
     Rigidbody2D rb;
     Animator animator;
     public GameObject hurtSFX;
@@ -44,10 +44,10 @@ public class PlayerMovement : MonoBehaviour
     public float level;
     public int droprate;
     public float Maxhealth;
-    int DetecLevel = 0;
-    int PotenLevel = 0;
-    int FortLevel = 0;
-    int PaceLevel = 0;
+    [HideInInspector] public int DetecLevel = 0;
+    [HideInInspector] public int PotenLevel = 0;
+    [HideInInspector] public int FortLevel = 0;
+    [HideInInspector] public int PaceLevel = 0;
     public int TechLevel = 0;
     Color temp;
     public Animator InvAnim;
