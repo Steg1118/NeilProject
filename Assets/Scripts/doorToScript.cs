@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
+using System.Collections.Generic; 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -10,11 +12,41 @@ public class doorToScript : MonoBehaviour
     public bool DetectNorth;
     private int dir = 1;
     public Animator anim;
-    public string scene;
+    public Seeds seed;
+    public int interiorSeed;
+    private string interiorScene;
+    public bool setSeed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [System.Serializable]
+    public class Seeds
+    {
+        [SerializeField] public List<string> RandomScenes = new List<string>();
+        [SerializeField] public List<string> Scenes = new List<string>();
+        public Seeds(List<string> RS, List<string> S)
+        {
+            RandomScenes = RS;
+            Scenes = S;
+        }
+         public List<string> GetRandomScenes()
+        {
+            return RandomScenes;
+        }
+        public List<string> GetScenes()
+        {
+            return Scenes;
+        }
+    }
     void Start()
     {
         anim = gameObject.GetComponent<Animator>();
+        if (setSeed == false)
+        {
+            interiorScene = seed.GetRandomScenes()[Random.Range(0, seed.GetRandomScenes().Count)];
+        }
+        else
+        {
+            interiorScene = seed.GetScenes()[interiorSeed];
+        }
     }
 
     // Update is called once per frame
@@ -42,7 +74,7 @@ public class doorToScript : MonoBehaviour
                 anim.SetBool("prompt", true);
                 if (Input.GetKeyDown(KeyCode.E))
                 {
-                    SceneManager.LoadScene(scene);
+                    SceneManager.LoadScene(interiorScene);
                     Time.timeScale = 1;
                 }
             }

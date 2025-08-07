@@ -993,7 +993,7 @@ MonoBehaviour:
   m_LightType: 1
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.5
-  m_Color: {r: 1, g: 0.993626, b: 0.6924528, a: 1}
+  m_Color: {r: 0.5754717, g: 0.5652402, b: 0.1764418, a: 1}
   m_Intensity: 2
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -6386,7 +6386,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0
+  m_text: 0/0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fab431d47b2d2194293938f7caa1ed09, type: 2}
   m_sharedMaterial: {fileID: -5172007412292538909, guid: fab431d47b2d2194293938f7caa1ed09, type: 2}
@@ -7615,6 +7615,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2463795483353976004, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
+      propertyPath: setSeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463795483353976004, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
+      propertyPath: interiorSeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463795483353976004, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
+      propertyPath: seed.Scenes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463795483353976004, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
+      propertyPath: 'seed.Scenes.Array.data[0]'
+      value: opening
+      objectReference: {fileID: 0}
+    - target: {fileID: 2463795483353976004, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
+      propertyPath: seed.RandomScenes.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2927685750861581414, guid: c762aca1dce6cc342ade916a8bf1e2b3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
