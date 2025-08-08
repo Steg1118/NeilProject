@@ -7,6 +7,7 @@ using UnityEditor;
 #endif
 public class doorToScript : MonoBehaviour
 {
+    GameObject saveManager;
     public float shotDistance;
     public LayerMask hitLayers;
     public bool DetectNorth;
@@ -15,7 +16,9 @@ public class doorToScript : MonoBehaviour
     public Seeds seed;
     public int interiorSeed;
     private string interiorScene;
+    public bool toInterior;
     public bool setSeed;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [System.Serializable]
     public class Seeds
@@ -38,6 +41,8 @@ public class doorToScript : MonoBehaviour
     }
     void Start()
     {
+        saveManager = GameObject.FindGameObjectsWithTag("saveManager")[0];
+        saveManager.GetComponent<SaveLoadManager>().saveGame();
         anim = gameObject.GetComponent<Animator>();
         if (setSeed == false)
         {
@@ -73,7 +78,9 @@ public class doorToScript : MonoBehaviour
             {
                 anim.SetBool("prompt", true);
                 if (Input.GetKeyDown(KeyCode.E))
-                {
+                {   
+                    StartCoroutine(Save());
+                    
                     SceneManager.LoadScene(interiorScene);
                     Time.timeScale = 1;
                 }
@@ -86,5 +93,13 @@ public class doorToScript : MonoBehaviour
 
         }
     }
-
+    IEnumerator Save()
+    {
+        saveManager.GetComponent<SaveLoadManager>().saveGame();
+        if(toInterior)
+        {
+            saveManager.GetComponent<SaveLoadManager>().savePos();
+        }
+        yield return null;
+    }
 }

@@ -2,27 +2,26 @@ using UnityEngine;
 
 public class SaveData
 {
-    Vector3 PlayerPos;
-    float exp;
-    float expToNextLVL;
-    int PlayerHeldItemValue;
-    float level;
-    int droprate;
-    float Maxhealth;
-    int DetecLevel;
-    int PotenLevel;
-    int FortLevel;
-    int PaceLevel;
-    int TechLevel;
-    int ammoCount;
-    int ammoStored;
-    int ammoCapacity;
-    float damagedealt;
-    float speed;
-    float sprintSpeed;
-    float reloadWalkSpeed;
-    float maxSpeed;
-    float maxStamina;
+    [SerializeField] private float exp;
+    [SerializeField] private float expToNextLVL;
+    [SerializeField] private int PlayerHeldItemValue;
+    [SerializeField] private float level;
+    [SerializeField] private int droprate;
+    [SerializeField] private float Maxhealth;
+    [SerializeField] private int DetecLevel;
+    [SerializeField] private int PotenLevel;
+    [SerializeField] private int FortLevel;
+    [SerializeField] private int PaceLevel;
+    [SerializeField] private int TechLevel;
+    [SerializeField] private int ammoCount;
+    [SerializeField] private int ammoStored;
+    [SerializeField] private int ammoCapacity;
+    [SerializeField] private float damagedealt;
+    [SerializeField] private float speed;
+    [SerializeField] private float sprintSpeed;
+    [SerializeField] private float reloadWalkSpeed;
+    [SerializeField] private float maxSpeed;
+    [SerializeField] private float maxStamina;
 
     public SaveData()
     {
@@ -30,7 +29,6 @@ public class SaveData
     }
     public void FillData(PlayerMovement player)
     {
-        PlayerPos = player.transform.position;
         this.exp = player.exp;
         this.expToNextLVL = player.expToNextLVL;
         PlayerHeldItemValue = player.InvAnim.GetInteger("ItemID");
@@ -53,8 +51,7 @@ public class SaveData
         this.maxStamina = player.maxStamina;
     }
     public void ReturnData(PlayerMovement player)
-    {
-        player.transform.position = PlayerPos;
+    { 
         player.exp = this.exp;
         player.expToNextLVL = this.expToNextLVL;
         player.InvAnim.SetInteger("ItemID", PlayerHeldItemValue);

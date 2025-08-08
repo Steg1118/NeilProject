@@ -191,7 +191,7 @@ MonoBehaviour:
   sr: {fileID: 0}
   lowerlevel: 2
   upperlevel: 4
-  layeroffset: 0.76
+  layeroffset: 0.9
 --- !u!61 &6562544397755282952
 BoxCollider2D:
   m_ObjectHideFlags: 0

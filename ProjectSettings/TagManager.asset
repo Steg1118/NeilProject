@@ -10,6 +10,7 @@ TagManager:
   - obstructDecor
   - portal1
   - player
+  - saveManager
   layers:
   - Default
   - TransparentFX

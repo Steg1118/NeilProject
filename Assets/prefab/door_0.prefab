@@ -242,7 +242,13 @@ MonoBehaviour:
     m_Bits: 256
   DetectNorth: 0
   anim: {fileID: 8122865544310253309}
-  scene: 
+  seed:
+    RandomScenes:
+    - Game
+    Scenes: []
+  interiorSeed: 0
+  toInterior: 0
+  setSeed: 0
 --- !u!95 &8122865544310253309
 Animator:
   serializedVersion: 7

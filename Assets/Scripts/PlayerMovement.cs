@@ -15,8 +15,8 @@ public class PlayerMovement : MonoBehaviour
     public float speed;
     public float sprintSpeed;
     public float reloadWalkSpeed;
-    [HideInInspector] public float maxSpeed;
-    [HideInInspector] public float maxStamina;
+    public float maxSpeed;
+    public float maxStamina;
     Rigidbody2D rb;
     Animator animator;
     public GameObject hurtSFX;
@@ -55,7 +55,7 @@ public class PlayerMovement : MonoBehaviour
     public int ammoStored;
     public int ammoCapacity;
     public float damagedealt;
-
+ 
 
     public void upSpeed()
     {
@@ -101,13 +101,11 @@ public class PlayerMovement : MonoBehaviour
     }
     void Start()
     {
-        Maxhealth = health;
+        
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         animator.SetBool("dance", false);
         rb.gravityScale = 0;
-        maxSpeed = speed;
-        maxStamina = stamina;
         temp = sr.color;
     }
     void Update()
