@@ -5,6 +5,7 @@ public class SaveLoadManager : MonoBehaviour
 {
     public GameObject player;
     public bool isExteriorWorld;
+
     
     void Awake()
     {
@@ -17,6 +18,7 @@ public class SaveLoadManager : MonoBehaviour
     }
     public void saveGame()
     {
+        
         SaveData data = new SaveData();
         data.FillData(player.GetComponent<PlayerMovement>());
 

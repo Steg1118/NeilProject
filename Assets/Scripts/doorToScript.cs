@@ -96,8 +96,10 @@ public class doorToScript : MonoBehaviour
     IEnumerator Save()
     {
         saveManager.GetComponent<SaveLoadManager>().saveGame();
+        
         if(toInterior)
         {
+            saveManager.GetComponent<ChunkSaveLoadManager>().SaveWorld();
             saveManager.GetComponent<SaveLoadManager>().savePos();
         }
         yield return null;

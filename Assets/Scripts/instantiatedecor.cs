@@ -7,16 +7,21 @@ public class instantiatedecor : MonoBehaviour
     public List<Vector3> usedTiles = new List<Vector3>();
     public GameObject player;
     public LayerMask hitlayers;
-    public List<ChunkData> ChunkList = new List<ChunkData>();
+    public List<ChunkSpawnInfo> ChunkList = new List<ChunkSpawnInfo>();
     bool isSpaced;
     Vector3 currPos;
-    [System.Serializable] public class ChunkData
+
+    public GameObject saveManager;
+    public List<ChunkData> allChunks = new List<ChunkData>();
+    private ChunkData currentChunk;
+    
+    [System.Serializable] public class ChunkSpawnInfo
     {
         [SerializeField] private List<int> decorsSpawnCount = new List<int>();
         [SerializeField] private List<float> spawnOverlapRadius = new List<float>();
         [SerializeField] private List<GameObject> decors = new List<GameObject>();
         [SerializeField] private List<float> percentage = new List<float>();
-        public ChunkData(List<int> DSC, List<float> SOR, List<GameObject> D, List<float> P)
+        public ChunkSpawnInfo(List<int> DSC, List<float> SOR, List<GameObject> D, List<float> P)
         {
             decors = D;
             spawnOverlapRadius = SOR;
@@ -58,10 +63,13 @@ public class instantiatedecor : MonoBehaviour
     }
     void Update()
     {
-        renderTrees();
+        renderPrefabs();
     }
-    void renderTrees()
+    void renderPrefabs()
     {
+        ChunkData savedChunk = null; 
+
+
         if (Vector3.Distance(currPos, player.transform.position) > (spawnRadius-20))
         {
             if (Mathf.Abs(player.transform.position.y - currPos.y) > Mathf.Abs(player.transform.position.x - currPos.x))
@@ -69,28 +77,12 @@ public class instantiatedecor : MonoBehaviour
                 if (player.transform.position.y > currPos.y)
                 {
                     currPos += new Vector3(0, spawnRadius * 2, 0);
-
-                    
-                    if (!usedTiles.Contains(currPos))
-                    {
-                        spawn();
-                        usedTiles.Add(currPos);
-                    }
-                    
-                    
+                    IsNeworOldChunk(currPos);
                 }
                 else
                 {
                     currPos += new Vector3(0, -spawnRadius * 2, 0);
-                    
-                    
-                    if (!usedTiles.Contains(currPos))
-                    {
-                        spawn();
-                        usedTiles.Add(currPos);
-                    }
-                    
-                    
+                    IsNeworOldChunk(currPos);
                 }
             }
             else
@@ -98,28 +90,13 @@ public class instantiatedecor : MonoBehaviour
                 if (player.transform.position.x > currPos.x)
                 {
                     currPos += new Vector3(spawnRadius * 2, 0, 0);
-                    
-                        
-                    if (!usedTiles.Contains(currPos))
-                    {
-                        spawn();
-                        usedTiles.Add(currPos);
-                    }
-                    
+                    IsNeworOldChunk(currPos);
                     
                 }
                 else
                 {
                     currPos += new Vector3(-spawnRadius * 2, 0, 0);
- 
-                   
-                    if (!usedTiles.Contains(currPos))
-                    {
-                        spawn();
-                        usedTiles.Add(currPos);
-                    }
-                    
-                   
+                    IsNeworOldChunk(currPos);
                 }
             }
             
@@ -127,13 +104,19 @@ public class instantiatedecor : MonoBehaviour
     }
     public void spawn()
     {
+        currentChunk = new ChunkData();
+        currentChunk.chunkCenter = currPos;
+
+
         //int j = Random.Range(0, ChunkList.Count);
-        //WIP
+        //WIP - for if ever want to make different chunk types
         int j = 0;
         for (int i = 0; i < ChunkList[j].Getdecors().Count; i++)
         {
             spawndecor(ChunkList[j].Getdecors()[i], ChunkList[j].GetdecorsSpawnCount()[i], ChunkList[j].GetspawnOverlapRadius()[i], ChunkList[j].Getpercentage()[i]);
         }
+
+        allChunks.Add(currentChunk);
     }
     void spawndecor(GameObject decor, int spawnCount, float spawnOverlapRadius,float percentage) 
     {
@@ -157,11 +140,43 @@ public class instantiatedecor : MonoBehaviour
                 if (isSpaced == true)
                 {
                     Instantiate(decor, randomPos, decor.transform.rotation);
+
+                    PrefabData prefabdata = new PrefabData(decor.name, new Vector3(randomPos.x, randomPos.y, 0));   
+                    currentChunk.prefabs.Add(prefabdata);
                 }
 
             }
         }
     }
-
+    public ChunkData isInWorldSave(Vector3 CurP)
+    {
+        ChunkData savedChunk = null;
+                    
+        foreach (ChunkData chunk in saveManager.GetComponent<ChunkSaveLoadManager>().world.chunks)
+        {
+            if (chunk.chunkCenter == CurP) 
+            {
+                savedChunk = chunk;
+                break;
+            }
+        }
+        return savedChunk;
+    }
+    public void IsNeworOldChunk(Vector3 CurP)
+    {
+        ChunkData savedChunk = null;
+        savedChunk = isInWorldSave(CurP);
+                   
+        if (!(usedTiles.Contains(CurP) || savedChunk != null))
+        {
+            spawn();
+            usedTiles.Add(CurP);
+        }
+        else
+        {
+            saveManager.GetComponent<ChunkSaveLoadManager>().LoadChunk(savedChunk);
+        }
+    }
+    
  
 }
