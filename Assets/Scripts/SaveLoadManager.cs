@@ -1,54 +1,47 @@
 using System.IO;
 using UnityEngine;
-using System.Collections;
+
+// Explicit "save/load game to disk" feature, driven by the pause menu
+// (PauseMenu.cs). Scene-to-scene player state doesn't round-trip through this
+// at all - the player object persists via PersistentGameRoot instead.
 public class SaveLoadManager : MonoBehaviour
 {
     public GameObject player;
-    public bool isExteriorWorld;
 
-    
-    void Awake()
+    public const int SlotCount = 3;
+
+    static string SlotPath(int slot)
     {
-
-        loadGame();
-        if (isExteriorWorld)
-        {
-            loadPos();
-        }
+        return Path.Combine(Application.persistentDataPath, "PlayerData_" + slot + ".json");
     }
-    public void saveGame()
+
+    public void SaveToSlot(int slot)
     {
-        
         SaveData data = new SaveData();
         data.FillData(player.GetComponent<PlayerMovement>());
-
-        string json = JsonUtility.ToJson(data);
-        File.WriteAllText(Application.dataPath + "/PlayerData.json", json);
+        File.WriteAllText(SlotPath(slot), JsonUtility.ToJson(data));
     }
-   
-    public void loadGame()
-    {
-        string json = File.ReadAllText(Application.dataPath + "/PlayerData.json");
-        SaveData data = JsonUtility.FromJson<SaveData>(json);
 
-        data.ReturnData(player.GetComponent<PlayerMovement>());
-    }
-    public void savePos()
+    public void LoadFromSlot(int slot)
     {
-        PlayerPos data = new PlayerPos();
-        data.FillData(player.GetComponent<PlayerMovement>());
+        string path = SlotPath(slot);
+        if (!File.Exists(path))
+        {
+            return;
+        }
 
-        string json = JsonUtility.ToJson(data);
-        File.WriteAllText(Application.dataPath + "/PlayerPos.json", json);
-    }
-   
-    public void loadPos()
-    {
-        string json = File.ReadAllText(Application.dataPath + "/PlayerPos.json");
-        PlayerPos data = JsonUtility.FromJson<PlayerPos>(json);
-
+        SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
         data.ReturnData(player.GetComponent<PlayerMovement>());
     }
 
+    public bool SlotHasSave(int slot)
+    {
+        return File.Exists(SlotPath(slot));
+    }
 
+    public string GetSlotTimestamp(int slot)
+    {
+        string path = SlotPath(slot);
+        return File.Exists(path) ? File.GetLastWriteTime(path).ToString("g") : null;
+    }
 }

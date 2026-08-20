@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ff319098b1df5348950bb3989fdcacc, type: 3}
+  m_Name: Overworld
+  m_EditorClassIdentifier: Assembly-CSharp::ChunkKind
+  decor:
+  - prefab: {fileID: 4022883416499861101, guid: 4b176257b6b4d3a49abb0ba796f831e5, type: 3}
+    minCount: 1
+    maxCount: 1
+    overlapRadius: 40
+    spawnChance: 40
+  - prefab: {fileID: 6930153238267366235, guid: a5ac7fa2d0b8cf345b9b9eb0e111f44f, type: 3}
+    minCount: 1000
+    maxCount: 1000
+    overlapRadius: 6
+    spawnChance: 100
+  - prefab: {fileID: 8947056142218568313, guid: 473642c53d76f0e4684aef85217d4bcd, type: 3}
+    minCount: 1000
+    maxCount: 1000
+    overlapRadius: 0.7
+    spawnChance: 100
+  - prefab: {fileID: 8947056142218568313, guid: fb4775cc2ddcd6f4b9ee7355443b677a, type: 3}
+    minCount: 1000
+    maxCount: 1000
+    overlapRadius: 0.7
+    spawnChance: 100
+  - prefab: {fileID: 2565852651984142551, guid: 2ddf78a3dc1e39a45954d5c6b8535e0b, type: 3}
+    minCount: 25
+    maxCount: 25
+    overlapRadius: 2
+    spawnChance: 100
+  - prefab: {fileID: 4807468172558615020, guid: 99f62774c8052714aafc2a396280b139, type: 3}
+    minCount: 0
+    maxCount: 1
+    overlapRadius: 40
+    spawnChance: 18

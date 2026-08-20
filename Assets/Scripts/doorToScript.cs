@@ -1,56 +1,46 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Collections;
-using System.Collections.Generic; 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
 public class doorToScript : MonoBehaviour
 {
-    GameObject saveManager;
     public float shotDistance;
     public LayerMask hitLayers;
     public bool DetectNorth;
     private int dir = 1;
     public Animator anim;
-    public Seeds seed;
-    public int interiorSeed;
-    private string interiorScene;
     public bool toInterior;
-    public bool setSeed;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [System.Serializable]
-    public class Seeds
-    {
-        [SerializeField] public List<string> RandomScenes = new List<string>();
-        [SerializeField] public List<string> Scenes = new List<string>();
-        public Seeds(List<string> RS, List<string> S)
-        {
-            RandomScenes = RS;
-            Scenes = S;
-        }
-         public List<string> GetRandomScenes()
-        {
-            return RandomScenes;
-        }
-        public List<string> GetScenes()
-        {
-            return Scenes;
-        }
-    }
+
+    // Set this for a plain one-way scene transition (e.g. the opening/title
+    // scene's door into "Game") instead of a procedural-interior transition -
+    // takes priority over toInterior/interiorKind below when non-empty.
+    public string loadSceneName;
+
+    // Entry doors (toInterior == true) generate/reuse an interior of this kind.
+    // Return doors (toInterior == false) are placed automatically by
+    // InteriorGenerator and don't need this set.
+    public InteriorKind interiorKind;
+
+    // Shared with the matching door on the other side (an interior return door
+    // placed by the generator) so a transition knows where to place the player.
+    public string doorId;
+    public string overworldSceneName = "Game";
+
     void Start()
     {
-        saveManager = GameObject.FindGameObjectsWithTag("saveManager")[0];
-        saveManager.GetComponent<SaveLoadManager>().saveGame();
         anim = gameObject.GetComponent<Animator>();
-        if (setSeed == false)
+
+        // Doors placed by hand keep their Inspector-assigned doorId. Doors
+        // that come from a prefab spawned at runtime (e.g. each house inside
+        // Village.prefab) can't be hand-assigned a unique id, so derive one
+        // from world position instead - stable and reproducible, since the
+        // same seeded chunk always places the same prefab at the same spot.
+        if (string.IsNullOrEmpty(doorId))
         {
-            interiorScene = seed.GetRandomScenes()[Random.Range(0, seed.GetRandomScenes().Count)];
-        }
-        else
-        {
-            interiorScene = seed.GetScenes()[interiorSeed];
+            int x = Mathf.RoundToInt(transform.position.x);
+            int y = Mathf.RoundToInt(transform.position.y);
+            doorId = gameObject.name + "_" + x + "_" + y;
         }
     }
 
@@ -73,35 +63,32 @@ public class doorToScript : MonoBehaviour
         if (hit.collider != null)
         {
             Debug.Log("Raycast hit: " + hit.collider.gameObject.name + ", tag: " + hit.collider.tag);
-        
+
             if (hit.collider.gameObject.tag == "player")
             {
                 anim.SetBool("prompt", true);
                 if (Input.GetKeyDown(KeyCode.E))
-                {   
-                    StartCoroutine(Save());
-                    
-                    SceneManager.LoadScene(interiorScene);
-                    Time.timeScale = 1;
+                {
+                    if (!string.IsNullOrEmpty(loadSceneName))
+                    {
+                        SceneManager.LoadScene(loadSceneName);
+                    }
+                    else if (toInterior)
+                    {
+                        SceneTransitionManager.Instance.EnterInterior(doorId, interiorKind, overworldSceneName);
+                    }
+                    else
+                    {
+                        SceneTransitionManager.Instance.ExitInterior(doorId, overworldSceneName);
+                    }
                 }
             }
-         
+
         }
         else
         {
             anim.SetBool("prompt", false);
 
         }
-    }
-    IEnumerator Save()
-    {
-        saveManager.GetComponent<SaveLoadManager>().saveGame();
-        
-        if(toInterior)
-        {
-            saveManager.GetComponent<ChunkSaveLoadManager>().SaveWorld();
-            saveManager.GetComponent<SaveLoadManager>().savePos();
-        }
-        yield return null;
     }
 }

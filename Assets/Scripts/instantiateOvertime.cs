@@ -10,9 +10,12 @@ public class instantiateOvertime : MonoBehaviour
     public float timeBetweenSpawns;
     public List<GameObject> decors = new List<GameObject>();
 
+    instantiatedecor chunkStreamer;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        chunkStreamer = GetComponent<instantiatedecor>();
         for (int i = 0; i < decors.Count; i++)
         {
             StartCoroutine(spawndecor(decors[i]));
@@ -33,7 +36,11 @@ public class instantiateOvertime : MonoBehaviour
             for (int i = 0; i < spawnCount; i++)
             {
                 Vector2 randomPos = new Vector2 (player.transform.position.x,player.transform.position.y) + Random.insideUnitCircle * spawnRadius;
-                Instantiate(decor, randomPos, decor.transform.rotation);
+                GameObject spawned = Instantiate(decor, randomPos, decor.transform.rotation);
+                if (chunkStreamer != null)
+                {
+                    chunkStreamer.RegisterDynamicObject(spawned, decor.name);
+                }
             }
 
             yield return new WaitForSeconds(timeBetweenSpawns);

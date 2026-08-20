@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3948779e1782c947811220308c9f20b, type: 3}
+  m_Name: GasStation
+  m_EditorClassIdentifier: Assembly-CSharp::InteriorKind
+  widthRange: {x: 10, y: 14}
+  heightRange: {x: 8, y: 10}
+  floorPrefab: {fileID: 2250443612876171962, guid: c9c1fbcf3c2d3f1479557ac20d88225f, type: 3}
+  wallPrefab: {fileID: 8059218855709097605, guid: 3f244545205e49a4db60ff15ebe167f3, type: 3}
+  exitDoorPrefab: {fileID: 6937759965434367089, guid: 862c05b0a8169644fa135ae99ef99125, type: 3}
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  entrySafeRadius: 2.5
+  props:
+  - prefab: {fileID: 4389428030978762633, guid: 4b13317f0b7004046a6d14111ec148f5, type: 3}
+    minCount: 3
+    maxCount: 6
+    overlapRadius: 1
+    spawnChance: 100
+  - prefab: {fileID: 4777940461431980761, guid: 54c55322418063047a8a4bf342f859b6, type: 3}
+    minCount: 1
+    maxCount: 1
+    overlapRadius: 1.2
+    spawnChance: 100

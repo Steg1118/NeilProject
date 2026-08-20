@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 using System.Collections;
-using UnityEngine.Rendering.Universal;
 /*Vector2D inputVector = #########;
 float inputMagnitude = Mathf.Min(inputVector.magnitude, 1);
 inputVector = inputVector.normalized * inputMagnitude;
@@ -15,23 +15,13 @@ public class PlayerMovement : MonoBehaviour
     public float speed;
     public float sprintSpeed;
     public float reloadWalkSpeed;
-    public float maxSpeed;
+    [FormerlySerializedAs("maxSpeed")] public float baseSpeed;
     public float maxStamina;
     Rigidbody2D rb;
     Animator animator;
-    public GameObject hurtSFX;
-    public SpriteRenderer sr;
-    public Animator UIHeadshotAnim;
     public GameObject cam;
-    public GameObject light;
     public GameObject background;
-    public GameObject healthmask;
-    public GameObject levelUp;
     public GameObject staminamask;
-    public GameObject xpmask;
-    public GameObject deathscreen;
-    public GameObject canvas;
-    public GameObject laugh;
     public GameObject gun;
     public GameObject flash;
     public Vector2 direction;
@@ -49,71 +39,39 @@ public class PlayerMovement : MonoBehaviour
     [HideInInspector] public int FortLevel = 0;
     [HideInInspector] public int PaceLevel = 0;
     public int TechLevel = 0;
-    Color temp;
-    public Animator InvAnim;
+    public InventoryManager inventoryManager;
     public int ammoCount;
     public int ammoStored;
     public int ammoCapacity;
     public float damagedealt;
- 
+    bool isReloading;
 
-    public void upSpeed()
+    // Called by GunMovement while reloading: forces walk-speed movement for the
+    // duration, using real (unscaled) time so a pause mid-reload can't strand it.
+    public void TriggerReloadSlow(float duration)
     {
-        PaceLevel++;
-        speed = speed + 0.05f;
-        maxSpeed = speed;
-        sprintSpeed = sprintSpeed + 0.05f;
+        if (isReloading)
+            return;
+        StartCoroutine(ReloadSlowRoutine(duration));
     }
-    public void switchHeld()
+    IEnumerator ReloadSlowRoutine(float duration)
     {
-        if(InvAnim.GetInteger("ItemID") == 1)
-        {
-            InvAnim.SetInteger("ItemID", 2);
-            transform.Find("Gun").gameObject.SetActive(false);
-            transform.Find("flashlight_0").gameObject.SetActive(true);
-        }
-        else if(InvAnim.GetInteger("ItemID") == 2)
-        {
-            InvAnim.SetInteger("ItemID", 1);
-            transform.Find("flashlight_0").gameObject.SetActive(false);
-            transform.Find("Gun").gameObject.SetActive(true);
-        }
+        isReloading = true;
+        yield return new WaitForSecondsRealtime(duration);
+        isReloading = false;
     }
 
-    public void upDetec()
-    {
-        DetecLevel++;
-        droprate ++;
-        light.GetComponent<Light2D>().pointLightOuterRadius += (0.5f / DetecLevel);
-        light.GetComponent<Light2D>().intensity += (0.51f / DetecLevel);
-    }
-    public void upHp()
-    {
-        PotenLevel++;
-        Maxhealth += 5f;
-        health = Maxhealth;
-    }
-    public void upStamina()
-    {
-        FortLevel++;
-        maxStamina += 5f;
-        staminaRegen += 0.01f;
-    }
     void Start()
     {
-        
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         animator.SetBool("dance", false);
         rb.gravityScale = 0;
-        temp = sr.color;
     }
     void Update()
     {
         direction = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical"));
         animationControl();
-        healthcheck();
-        xpManager();
         staminaManage();
 
         if (Input.GetKeyDown(KeyCode.G))
@@ -129,121 +87,42 @@ public class PlayerMovement : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.F))
         {
-            switchHeld();
+            inventoryManager.HotkeySwap();
         }
     }
 
     void FixedUpdate()
     {
-        
         rb.linearVelocity = direction * speed;
     }
-    public void LevelupFin()
-    {
-        levelUp.transform.position = new Vector3(levelUp.transform.position.x+10000, levelUp.transform.position.y, levelUp.transform.position.z) ;
-        Time.timeScale = 1f;
-
-    }
-    void xpManager()
-    {
-        while(exp >= expToNextLVL)
-        {
-            level++;
-            exp = exp-expToNextLVL;
-            expToNextLVL = expToNextLVL * 2;
-            levelUp.transform.position = canvas.transform.position;
-            Time.timeScale = 0f;
-        }
-        xpmask.GetComponent<Image>().fillAmount = (float)exp / expToNextLVL;
-    }
-    void OnCollisionEnter2D(Collision2D collision)
+    void staminaManage()
     {
         if (Time.timeScale == 0f)
             return;
 
-        if (collision.gameObject.CompareTag("shootable"))
+        staminamask.GetComponent<Image>().fillAmount = (float)(stamina / maxStamina);
+
+        if (isReloading)
         {
-            health = health - collision.gameObject.GetComponent<enemybehavior>().damageOutput ;
-            StartCoroutine(playerDam());
-            Instantiate(hurtSFX);
+            speed = reloadWalkSpeed;
         }
-        //if (collision.gameObject.CompareTag("portal1"))
-        //{
-        //    transform.position = new Vector3(0f, 0f, 0f);
-        //    background.GetComponent<AudioSource>().pitch = 0.7f;
-        //}
-
-    }
-    IEnumerator playerDam()
-    {
-        yield return new WaitForSeconds(.05f);
-        sr.color = new Color(255, 0, 0);
-        yield return new WaitForSeconds(.05f);
-        sr.color = temp;
-        yield return new WaitForSeconds(.05f);
-    }
-    void staminaManage()
-    {
-        
-
-        staminamask.GetComponent<Image>().fillAmount = (float)((stamina) / maxStamina);
-        if (Input.GetKey(KeyCode.LeftShift))
+        else if (Input.GetKey(KeyCode.LeftShift) && stamina > 0f)
         {
-            if (stamina <= 1)
-            {
-                speed = maxSpeed;
-                return;
-            }
-            else
-            {
-                speed = sprintSpeed;
-                stamina = stamina - staminaDrain;
-            }
+            speed = sprintSpeed;
+            stamina = Mathf.Max(0f, stamina - staminaDrain);
         }
         else
         {
-            if (stamina >= maxStamina)
+            speed = baseSpeed;
+            if (stamina < maxStamina)
             {
-                return;
+                stamina = Mathf.Min(maxStamina, stamina + staminaRegen);
             }
-            else
-            {
-                speed = maxSpeed;
-                stamina = stamina + staminaRegen;
-            }
-        }
-    }
-        void healthcheck()
-    {
-        if(health > Maxhealth)
-        {
-            return;
-        }
-        healthmask.GetComponent<Image>().fillAmount = (float)((health) / Maxhealth);
-      
-        
-        if (health < (Maxhealth) / 3)
-        {
-            UIHeadshotAnim.SetInteger("SpriteState", 3);
-        }
-        else if (health < (2 * Maxhealth) / 3)
-        {
-            UIHeadshotAnim.SetInteger("SpriteState", 2);
-        }
-        else
-        {
-            UIHeadshotAnim.SetInteger("SpriteState", 1);
-        }
-        if(health <= 0)
-        {
-            deathscreen.transform.position = canvas.transform.position;
-            Instantiate(laugh);
-            Time.timeScale = 0;
         }
     }
     void animationControl()
     {
-        if (Time.timeScale == 0f) 
+        if (Time.timeScale == 0f)
             return;
         if ((Input.GetAxis("Horizontal") == 0) && (Input.GetAxis("Vertical") == 0))
         {

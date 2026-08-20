@@ -70,3 +70,13 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Runtime save data (written to Application.dataPath by the old, since-fixed
+# save system, which should never have written into Assets/ in the first
+# place - the fixed version writes to Application.persistentDataPath instead)
+/Assets/PlayerData.json
+/Assets/PlayerData.json.meta
+/Assets/PlayerPos.json
+/Assets/PlayerPos.json.meta
+/Assets/WorldData.json
+/Assets/WorldData.json.meta

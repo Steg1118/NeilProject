@@ -24,6 +24,18 @@ public class enemybehavior : MonoBehaviour
     public bool aggressive;
     bool moving = false;
     bool isdead = false;
+    // When true, this enemy's own wander/chase state machine is skipped so an
+    // external script (e.g. TreeAmbushBehavior) can fully own movement while
+    // still reusing onHit/death/bleed/expdrop below.
+    [HideInInspector] public bool aiControlledExternally = false;
+
+    // Set right after Instantiate (before Start runs) when restoring a corpse
+    // from a chunk reload - see instantiatedecor.RestoreDynamicObjects. Start
+    // picks this up and applies the dead state silently, without granting XP
+    // or replaying death VFX a second time.
+    [HideInInspector] public bool spawnAsDead = false;
+
+    public bool IsDead => isdead;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,10 +44,18 @@ public class enemybehavior : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
-        animator.SetBool("dead", false);
         temp = sr.color;
         player = GameObject.FindGameObjectWithTag("Player");
         expdrop += player.GetComponent<PlayerMovement>().level * 2;
+
+        if (spawnAsDead)
+        {
+            ApplyDeadVisualState();
+        }
+        else
+        {
+            animator.SetBool("dead", false);
+        }
     }
 
     // Update is called once per frame
@@ -43,6 +63,10 @@ public class enemybehavior : MonoBehaviour
     {
 
         enemyxpscalingtemp();
+        if (aiControlledExternally)
+        {
+            return;
+        }
         if (Vector2.Distance(transform.position, player.transform.position) < reactionRange)
         {
             movement();
@@ -148,14 +172,24 @@ public class enemybehavior : MonoBehaviour
     }
     void death()
     {
-        isdead = true;
         player.GetComponent<PlayerMovement>().exp += expdrop;
         Instantiate(deathEffect, transform.position + new Vector3(0f,0f, -2f), Quaternion.Euler(new Vector3(0f, 180f, 0f)));
-        sr.sortingOrder = 2;
-        GetComponent<layerorder>().enabled = false;
-        speed = 0;
-        animator.SetBool("dead", true);
+        ApplyDeadVisualState();
+    }
 
+    // The visual/physical side of being dead - shared by a real kill (death())
+    // and silently restoring a corpse recorded before its chunk unloaded.
+    void ApplyDeadVisualState()
+    {
+        isdead = true;
+        speed = 0;
+        sr.sortingOrder = 2;
+        layerorder lo = GetComponent<layerorder>();
+        if (lo != null)
+        {
+            lo.enabled = false;
+        }
+        animator.SetBool("dead", true);
     }
 
 

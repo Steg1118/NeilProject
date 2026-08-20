@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3948779e1782c947811220308c9f20b, type: 3}
+  m_Name: House
+  m_EditorClassIdentifier: Assembly-CSharp::InteriorKind
+  widthRange: {x: 13, y: 17}
+  heightRange: {x: 7, y: 10}
+  floorPrefab: {fileID: 2250443612876171962, guid: c9c1fbcf3c2d3f1479557ac20d88225f, type: 3}
+  wallPrefab: {fileID: 8059218855709097605, guid: 3f244545205e49a4db60ff15ebe167f3, type: 3}
+  exitDoorPrefab: {fileID: 6937759965434367089, guid: 862c05b0a8169644fa135ae99ef99125, type: 3}
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  props:
+  - prefab: {fileID: 6492255952230725392, guid: 95d109a9d3bddd34c94a59e3e2b1440b, type: 3}
+    minCount: 1
+    maxCount: 5
+    overlapRadius: 2
+    spawnChance: 66.2
+  - prefab: {fileID: 4919621734398715937, guid: ded725c83ace305449b11efd3b48d3c7, type: 3}
+    minCount: 0
+    maxCount: 2
+    overlapRadius: 2
+    spawnChance: 3.3
+  - prefab: {fileID: 5327113064877666336, guid: 27e4077fbe203534faa046b928fa8fd8, type: 3}
+    minCount: 0
+    maxCount: 5
+    overlapRadius: 2
+    spawnChance: 4.7
+  - prefab: {fileID: 5327113064877666336, guid: 27e4077fbe203534faa046b928fa8fd8, type: 3}
+    minCount: 1
+    maxCount: 1
+    overlapRadius: 2
+    spawnChance: 100
+  - prefab: {fileID: 532000076210208998, guid: a96639a4f9239d642830da4775fb1580, type: 3}
+    minCount: 0
+    maxCount: 5
+    overlapRadius: 2
+    spawnChance: 6.6
