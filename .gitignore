@@ -80,3 +80,7 @@ crashlytics-build.properties
 /Assets/PlayerPos.json.meta
 /Assets/WorldData.json
 /Assets/WorldData.json.meta
+
+# Local tooling / OS files
+.mcp.json
+.DS_Store
